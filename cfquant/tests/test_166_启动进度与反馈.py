@@ -253,7 +253,7 @@ server.server_close()
     with socket.socket() as sock:
         sock.bind(('127.0.0.1', 0))
         port = sock.getsockname()[1]
-    result = subprocess.run(['cmd.exe', '/d', '/c', 'start_cfquant.bat', '--no-pause'], cwd=folder,
+    result = subprocess.run(['cmd.exe', '/d', '/c', r'.\start_cfquant.bat', '--no-pause'], cwd=folder,
         env=clean_env(CFQUANT_PYTHON_EXE=sys.executable, CFQUANT_WEB_PORT=str(port),
                       CFQUANT_START_NO_BROWSER='1', CFQUANT_START_WAIT_SECONDS='6'),
         capture_output=True, timeout=25)
