@@ -22,7 +22,12 @@ def open_logs(page, frontend_url):
             error: 'QMT pipe bridge not connected for channel=cfquant.normal.request',
             request_channel: 'cfquant.normal.request', checked_at: 1000,
         };
+        // Let each test control callback requests without the initial and periodic refreshes.
+        shouldPollCallbacks = () => false;
+        const refresh = refreshCallbacks;
+        refreshCallbacks = async () => {};
         setView('callbacks');
+        refreshCallbacks = refresh;
         document.getElementById('logCategoryFilter').value = 'all';
         document.getElementById('logAccountFilter').value = 'all';
         CfquantActivityLog.clearVisible();

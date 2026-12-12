@@ -153,7 +153,8 @@
       updateSdkConfirmation(endpoint, form, request);
     }
     function render() {
-      const hadFocus = host.contains(document.activeElement);
+      const focused = document.activeElement;
+      const hadFocus = host.contains(focused);
       fields.disabled = record.busy;
       form.querySelector('[type="submit"]').disabled = record.busy;
       host.querySelector('[data-test-reset]').disabled = record.busy;
@@ -165,7 +166,9 @@
       host.querySelector('[data-test-time]').textContent = record.at || '';
       host.querySelector('[data-test-metrics]').innerHTML = record.metrics || '';
       output.textContent = record.output || '';
-      if (hadFocus && !host.contains(document.activeElement)) host.querySelector('[data-test-status]').focus({ preventScroll: true });
+      if (hadFocus && (focused.matches(':disabled') || !host.contains(document.activeElement))) {
+        host.querySelector('[data-test-status]').focus({ preventScroll: true });
+      }
     }
     record.listeners.add({ host, render });
     function notify() {

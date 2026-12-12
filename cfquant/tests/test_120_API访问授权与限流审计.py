@@ -192,6 +192,7 @@ def test_http_trade_scope_dispatch_and_audit(http_api, store):
 
 
 def test_http_rate_and_revocation_have_no_dispatch(http_api, store):
+    store.clock = lambda: 1000
     request, dispatched, _ = http_api
     row, token = create(store, permissions=["query","trade"], limits={"requests_per_second":1})
     assert request("POST", "/api/order", token, {"account_key":A})[0] == 200

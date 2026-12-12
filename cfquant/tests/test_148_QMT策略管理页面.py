@@ -7,7 +7,9 @@ from cfquant.tests.test_140_绑定运行参数页面 import binding_page, bindin
 
 
 def assert_help_tooltip_in_viewport(page):
-    bounds = page.locator('#helpTooltipLayer').evaluate("""node => {
+    layer = page.locator('#helpTooltipLayer')
+    expect(layer).to_have_css('opacity', '1')
+    bounds = layer.evaluate("""node => {
         const rect = node.getBoundingClientRect();
         const style = window.getComputedStyle(node);
         return {
