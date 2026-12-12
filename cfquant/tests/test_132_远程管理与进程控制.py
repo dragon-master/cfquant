@@ -18,7 +18,15 @@ import pytest
 
 from cfquant import remote_management as rm, remote_adapter as adapter, remote_supervisor as supervisor
 from cfquant.tests.test_067_QMT策略网页配置接口 import web_config
-from official_site.tests.test_downloads import running_site
+try:
+    from official_site.tests.test_downloads import running_site
+except ModuleNotFoundError as error:
+    if error.name not in {"official_site", "official_site.tests", "official_site.tests.test_downloads"}:
+        raise
+
+    @pytest.fixture
+    def running_site():
+        pytest.skip("需要私有官网测试服务")
 
 
 @pytest.fixture

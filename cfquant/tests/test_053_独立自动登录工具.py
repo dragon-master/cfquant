@@ -7,7 +7,10 @@ import pytest
 
 
 ROOT = Path(__file__).resolve().parents[2]
-SPEC = importlib.util.spec_from_file_location("cfquant_private_auto_login", ROOT / "private/auto_login/app.py")
+AUTO_LOGIN_SOURCE = ROOT / "private/auto_login/app.py"
+if not AUTO_LOGIN_SOURCE.is_file():
+    pytest.skip("需要私有自动登录工具源码", allow_module_level=True)
+SPEC = importlib.util.spec_from_file_location("cfquant_private_auto_login", AUTO_LOGIN_SOURCE)
 auto_login = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(auto_login)
 
